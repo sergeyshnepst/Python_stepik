@@ -187,3 +187,72 @@ win.transient(root)
 win.attributes("-alpha", 0.8)        # полупрозрачное
 win.attributes("-topmost", True)     # всегда сверху
 win.attributes("-fullscreen", True)  # полноэкранный режим
+```
+
+### Диалоговые окна
+Импорт модуля для работы с диалоговыми окнами
+```
+from tkinter import *
+from tkinter import messagebox
+```
+ - 🔴 Окно ошибки\
+Показывает красный значок с крестиком. Используется, когда что-то пошло не так.
+    ```python
+    messagebox.showerror(title='About notepad', message='Программа Notepad Version 0.0.1')
+    ```
+                  
+ - ⚠️ Окно предупреждения\
+Жёлтый треугольник с восклицательным знаком. Сообщает о важной, но не критичной ситуации.
+    ```python
+    messagebox.showwarning(title='About notepad', message='Программа Notepad Version 0.0.1')
+    ```
+                  
+ - ℹ️ Информационное окно\
+Синий значок «i» (информация). Используется для подсказок, результатов операций.
+    ``` python
+    messagebox.showinfo(title='About notepad', message='Программа Notepad Version 0.0.1')
+    ```
+
+#### Окна подтверждения операции
+ - Да/Нет:
+    ```python
+    result = askyesno(title="Подтвержение операции", message="Подтвердить операцию?")
+    ```
+                  
+ - ОК/Отмена:
+    ```python
+    result = askokcancel(title="Подтвержение операции", message="Подтвердить операцию?")
+    ```
+
+Реализуем подтверждение после нажатия на кнопку. Также используем условия и команду showinfo для подтверждения операции:
+``` python
+def cancel():
+    result = messagebox.askyesno(title="Подтвержение операции", message="Подтвердить операцию?")
+    if result:
+        messagebox.showinfo("Результат", "Операция подтверждена")
+    else:
+        messagebox.showinfo("Результат", "Операция отменена")
+
+
+button = Button(text="Кнопка", command=cancel)
+button.place(x=40, y=50)
+```
+
+#### Закрытие окна
+ - Ок/Отмена:
+    ``` python
+    answer = messagebox.askokcancel(title="Выход", message='Закрыть программу?')
+    ```
+ - Да/Нет:
+    ``` python
+    answer = messagebox.askquestion(title="Выход", message='Закрыть программу?')
+    ```
+
+#### Параметры Messagebox
+|Название   |Описание                                                                                                                               |Пример
+|-----------|---------------------------------------------------------------------------------------------------------------------------------------|-----------------------------------------------|
+|detail     |дополнительный текст, который отображается под основным сообщением                                                                     |```showinfo(..., detail="Ты - красавчик 😉")```
+|icon       |иконка, которая отображается рядом с сообщением. Должна представлять одно из встроенных изображений: info, error, question или warning |```showinfo(..., icon="question")```
+|default    |Кнопка по умолчанию. Должна представлять одно из встроенных значений: abort, retry, ignore, ok, cancel, no, yes                        |```showinfo(..., default="ok")```
+
+   
