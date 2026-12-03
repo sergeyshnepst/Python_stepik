@@ -161,6 +161,51 @@ l["text"] = "Новый текст"
     ```
     btn.pack(side=LEFT, padx=10)
     ```
+### Entry
+``` python
+from tkinter import *
+
+root = Tk()
+root.geometry("300x150")
+
+entry = Entry(
+    root,
+    width=30,            # ширина
+    bg="lightyellow",    # цвет фона
+    fg="darkblue",       # цвет текста
+    font=("Arial", 12),  # шрифты
+    justify=CENTER,      # центрируем
+    bd=3,                # ширина границы
+    relief="ridge"       # рельеф поля
+)
+entry.pack(pady=20)
+
+root.mainloop()
+```
+
+#### Параметры Entry
+|Парамметр      |Описание                                   |Код|
+|---------------|-------------------------------------------|---|
+|bd	            |Ширина границы в пикселях (по умолчанию 2) |```e = Entry(..., bd=4)```
+|bg             |Цвет фона поля                             |```e = Entry(..., bg='blue')```
+|command        |Функция или метод, вызываемый полем        |```e = Entry(..., command=click)```
+|cursor         |Курсор при наведении мышки на поле; Все курсоры можно посмотреть по ссылке: https://metanit.com/python/tkinter/6.3.php |```e = Entry(..., cursor='hand2')```
+|font           |Шрифт и размер текста на поле; также: bold - жирность, italic - курсив, underline - подчёркивание |```e = Entry(...,font=("Arial", 20, "italic"))```
+|fg             |Цвет текста поля                           |```e = Entry(..., fg="red")```
+|Exportselection|По умолчанию текст в виджете Entry автоматически экспортируется в буфер обмена. Чтобы избежать этого, используйте exportselection=0. |```e = Entry(..., exportselection=0)```
+|Justify        |LEFT - выравнивание строк по левому краю; CENTER - выравнивание по центру; RIGHT - выравнивание по правому краю    |```e = Entry(..., justify=LEFT)```
+|relief         |Граница (обводка) поля; GROOVE - тонкая граница; SUNKEN - впалая кнопка; RAISED - выпуклая кнопка; RIDGE - рельефная граница; FLAT - отсутствие границы    |```e = Entry(..., relief = RIDGE)```
+|height         |Высота поля в текстовых строках (для текстовых кнопок); В пикселях (для изображений)   |```e = Entry(..., height=5)```
+|state          |Активность поля; DISABLED - поле не активно (неотзывчиво); ACTIVE - поле активно (отзывчиво)   |```e = Entry(..., state="disabled")```
+
+***Следующий код выводит список шрифтов, которые нам доступны:***
+``` python
+import tkinter
+from tkinter import font
+
+root = tkinter.Tk()
+print(list(font.families()))
+```
 
 ### Дополнительные окна
 ```
