@@ -37,7 +37,7 @@ print(root.geometry())
 # фиксированный размер окна
 root.resizable(False, False) # изменение по оси X, изменение по оси Y (True или False)
 ```
-### Лейбл **Label**
+## Лейбл **Label**
 ```
 label = Label(root, text="Первая строка\nВторая строка\nТретья",
     bg="lightgray",                         # Цвет фона метки
@@ -105,7 +105,7 @@ l = Label(root, text="Текст")
 l["text"] = "Новый текст"
 ```
 
-### Кнопки - основные методы
+## Кнопки **Button** - основные методы
  - **config(option=value, ...)** или **configure(option=value, ...)**\
 Изменяет один или несколько параметров кнопки (текст, цвет, команду и т.д.)
     ```
@@ -161,7 +161,133 @@ l["text"] = "Новый текст"
     ```
     btn.pack(side=LEFT, padx=10)
     ```
-### Entry
+
+### Параметры Button
+- **text**\
+Текст на кнопке. Определяет, какой текст будет отображаться на кнопке
+    ```
+    btn = Button(window, text="Нажми меня!")  # 📝 Будет "Нажми меня!"
+    ```
+                  
+- **command**\
+Команда при нажатии. Функция, которая выполняется при клике на кнопку
+    ```
+    def сказать_привет():
+        print("Привет!")
+
+    btn = Button(window, text="Поздороваться", command=сказать_привет)
+    ```
+                  
+- **bg** или **background**\
+Цвет фона. Устанавливает цвет фона кнопки
+    ```
+    btn = Button(window, text="Кнопка", bg="lightblue")  # 🎨 Голубой фон
+    # или
+    btn = Button(window, text="Кнопка", background="#FF5733")  # 🎨 Оранжевый HEX
+    ```
+                  
+- **fg** или **foreground**\
+Цвет текста. Устанавливает цвет текста на кнопке
+    ```
+    btn = Button(window, text="Кнопка", fg="red")  # 🔴 Красный текст
+    ```
+                  
+- **font**\
+Шрифт текста. Определяет шрифт, размер и стиль текста
+    ```
+    btn = Button(window, text="Кнопка", font=("Arial", 14))  # 🔤 Arial, размер 14
+    btn2 = Button(window, text="Жирная", font=("Comic Sans MS", 16, "bold"))  # 🔤 Жирный
+    ```
+                  
+- **width**\
+Ширина кнопки. Ширина в символах (не в пикселях!)
+    ```
+    btn = Button(window, text="OK", width=10)  # 📏 Ширина 10 символов
+    ```
+                  
+- **height**\
+Высота кнопки. Высота в строках текста
+    ```
+    btn = Button(window, text="OK", height=3)  # 📏 Высота 3 строки
+    ```
+                  
+- **state**\
+Состояние кнопки. Определяет, можно ли нажимать кнопку
+    ```
+    btn = Button(window, text="Активная", state="normal")   # ✅ Можно нажимать
+    btn2 = Button(window, text="Неактивная", state="disabled")  # ❌ Нельзя нажимать
+    ```
+                  
+- **relief**\
+Стиль рамки. Определяет, как выглядит рамка кнопки
+    ```
+    btn = Button(window, text="Выпуклая", relief="raised")    # 🆙 Выпуклая
+    btn2 = Button(window, text="Вогнутая", relief="sunken")   # ⬇️ Вогнутая
+    btn3 = Button(window, text="Плоская", relief="flat")      # 📄 Плоская
+    ```
+                  
+- **borderwidth** или **bd**\
+Толщина рамки. Определяет толщину рамки в пикселях
+    ```
+    btn = Button(window, text="Толстая", borderwidth=5)  # 🖼️ Толстая рамка
+    # или короче
+    btn = Button(window, text="Толстая", bd=5)  # 🖼️ То же самое
+    ```
+                  
+- **padx**\
+Горизонтальные отступы. Отступы слева и справа от текста
+    ```
+    btn = Button(window, text="Кнопка", padx=20)  # ↔️ По 20px с каждой стороны
+    ```
+                  
+- **pady**\
+Вертикальные отступы. Отступы сверху и снизу от текста
+    ```
+    btn = Button(window, text="Кнопка", pady=10)  # ↕️ По 10px сверху и снизу
+    ```
+                  
+- **cursor**\
+Вид курсора. Какой курсор показывать при наведении на кнопку
+    ```
+    btn = Button(window, text="Кнопка", cursor="hand2")  # 👆 Курсор-рука
+    btn2 = Button(window, text="Крестик", cursor="cross")  # ➕ Крестик
+    ```
+                  
+- **activebackground**\
+Фон при нажатии. Цвет фона, когда кнопка нажата или над ней курсор
+    ```
+    btn = Button(window, text="Кнопка", activebackground="red")  # 🔴 Красный при нажатии
+    ```
+                  
+- **activeforeground**\
+Текст при нажатии. Цвет текста, когда кнопка нажата или над ней курсор
+    ```
+    btn = Button(window, text="Кнопка", activeforeground="yellow")  # 💛 Жёлтый текст
+    ```
+                  
+- **image**\
+Изображение на кнопке. Показывает картинку вместо текста
+    ```
+    photo = PhotoImage(file="icon.png")  # 🖼️ Сначала загружаем картинку
+    btn = Button(window, image=photo)    # 🖼️ Показываем картинку
+    ```
+                  
+- **anchor**\
+Выравнивание текста. Как выровнять текст внутри кнопки
+    ```
+    btn = Button(window, text="Кнопка", anchor="w")  # 📍 Выравнивание по левому краю
+    # "n" (север/верх), "s" (юг/низ), "e" (восток/право), "w" (запад/лево)
+    ```
+                  
+- **justify**\
+Выравнивание многострочного текста. Выравнивание текста, если он занимает несколько строк
+    ```
+    btn = Button(window, text="Длинный\nтекст", justify="center")  # 📍 По центру
+    # Варианты: "left", "center", "right"
+    ```
+
+
+## Entry
 ``` python
 from tkinter import *
 
