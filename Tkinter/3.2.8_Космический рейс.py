@@ -103,9 +103,6 @@ btn = Button(
 )
 btn.pack()
 
-lbl_answer = Label(root, font=("Arial", 12, "bold"), justify=CENTER)
-lbl_answer.pack(pady=20)
-
 btn_refuel = Button(
     root, text="Заправить", font=("Arial", 10), justify=CENTER, command=refuel
 )
