@@ -38,7 +38,7 @@ print(root.geometry())
 root.resizable(False, False) # изменение по оси X, изменение по оси Y (True или False)
 ```
 ## Лейбл **Label**
-```
+```python
 label = Label(root, text="Первая строка\nВторая строка\nТретья",
     bg="lightgray",                         # Цвет фона метки
     fg="darkblue",                          # Цвет текста метки
@@ -82,7 +82,7 @@ label_img.pack()
 ```
 pip install Pillow
 ```  
-```            
+```python            
 from PIL import Image, ImageTk
 img = Image.open("python.png")
 img = img.resize((100, 100))          # меняем размер
@@ -92,7 +92,7 @@ label_img.pack()
 ```
 
 ### Способы настройки виджетов
-```
+```python
 # Способ 1. Через конструктор (при создании)
 l = Label(root, text="Текст", width=20, height=5)
 
@@ -334,7 +334,7 @@ print(list(font.families()))
 ```
 
 ### Дополнительные окна
-```
+```python
 # Кнопка для закрытия Всех окон
 Button(root, text="Закрыть все", command=root.destroy).pack(pady=20)
 
@@ -426,4 +426,203 @@ button.place(x=40, y=50)
 |icon       |иконка, которая отображается рядом с сообщением. Должна представлять одно из встроенных изображений: info, error, question или warning |```showinfo(..., icon="question")```
 |default    |Кнопка по умолчанию. Должна представлять одно из встроенных значений: abort, retry, ignore, ok, cancel, no, yes                        |```showinfo(..., default="ok")```
 
-   
+
+## **filedialog** — выбор файлов и папок
+- выбрать один файл для открытия (***askopenfilename***)
+- выбрать несколько файлов сразу (***askopenfilenames***)
+- выбрать папку (***askdirectory***)
+- выбрать имя и место для сохранения файла (***asksaveasfilename***)
+
+``` python
+from tkinter import *
+from tkinter import filedialog, ttk
+```
+
+### askopenfilename()
+возвращает путь к выбранному файлу (строку). Если пользователь нажал «Отмена», возвращается пустая строка ("").
+|Параметр       |Что делает                             |Пример|
+|---------------|---------------------------------------|----------------------------------
+|title	        |Заголовок окна	                        |```title="Выбери файл"```
+|filetypes      |Фильтр типов файлов (список кортежей)  |```filetypes=(("Текстовые файлы", "*.txt"), ("Все файлы", "*.*"))```
+|initialdir	    |Начальная папка	                    |```initialdir="C:/Users/Моё_имя/Desktop"```
+
+*Полный пример с открытием файла и отображением его в Text:*
+```python
+from tkinter import *
+from tkinter import filedialog
+
+def open_file():
+    # Открываем диалог выбора файла
+    file_path = filedialog.askopenfilename(
+        title="Открыть файл",
+        filetypes=(("Текстовые документы", "*.txt"), ("Все файлы", "*.*"))
+    )
+    # Если пользователь ничего не выбрал — выходим
+    if not file_path:
+        return
+    # Очищаем поле Text
+    text_area.delete(1.0, END)
+    # Читаем файл и вставляем содержимое
+    with open(file_path, 'r', encoding='utf-8') as f:
+        content = f.read()
+    text_area.insert(1.0, content)
+
+root = Tk()
+root.title("Текстовый редактор")
+root.geometry("500x400")
+
+# ---- Меню ----
+main_menu = Menu(root)
+file_menu = Menu(main_menu, tearoff=0)
+file_menu.add_command(label="Открыть", command=open_file)
+main_menu.add_cascade(label="Файл", menu=file_menu)
+root.config(menu=main_menu)
+
+# ---- Текстовое поле ----
+text_area = Text(root, wrap=WORD, font=("Arial", 12))
+text_area.pack(fill=BOTH, expand=True)
+
+root.mainloop()
+```
+Пояснение:
+- with open(...) as f — безопасное открытие файла (автоматически закрывает после чтения).
+- text_area.delete(1.0, END) — удаляет весь текст из Text (первый символ строки 1, до конца).
+- text_area.insert(1.0, content) — вставляет текст в начало.
+
+### asksaveasfilename
+возвращает путь, куда пользователь хочет сохранить файл. Если нажал «Отмена» — пустая строка.
+
+Параметры такие же: title, filetypes, initialdir, можно задать defaultextension=".txt" (добавляет расширение, если пользователь его не написал).
+
+```python
+def save_file():
+    file_path = filedialog.asksaveasfilename(
+        title="Сохранить файл",
+        defaultextension=".txt",
+        filetypes=(("Текстовые документы", "*.txt"), ("Все файлы", "*.*"))
+    )
+    if not file_path:
+        return
+    text = text_area.get(1.0, END)
+    with open(file_path, 'w', encoding='utf-8') as f:
+        f.write(text)
+```
+
+Добавь эту функцию в меню:
+```python
+file_menu.add_command(label="Сохранить", command=save_file)
+```
+
+### askopenfilenames Выбор нескольких файлов
+Возвращает кортеж путей (можно перебрать в цикле)
+```python
+def open_multiple():
+    files = filedialog.askopenfilenames(
+        title="Выбери несколько файлов",
+        filetypes=(("Текстовые", "*.txt"),)
+    )
+    for f in files:
+        with open(f, 'r', encoding='utf-8') as file:
+            content = file.read()
+            text_area.insert(END, f"--- {f} ---\n{content}\n\n")
+```
+
+### askdirectory Выбор папки
+возвращает путь к выбранной папке. Часто используется для выбора места сохранения.
+```python
+def select_folder():
+    folder = filedialog.askdirectory(title="Выбери папку")
+    if folder:
+        label.config(text=f"Выбрана: {folder}")
+```
+
+## Метод pack()
+способ расположить виджеты друг под другом или в ряд. Упаковывает виджеты последовательно
+```python
+widget.pack(параметры)
+```
+1. Размещаем виджет после его создания через переменную:
+    ```python
+    from tkinter import *
+
+    root = Tk()
+    root.geometry("300x200")
+
+    l = Label(root, text="Я первая")
+    l.pack()
+
+    b = Button(root, text="Я кнопка")
+    b.pack()
+
+    e = Entry(root)
+    e.pack()
+
+    root.mainloop()
+    ```
+
+2. Размещаем виджет во время его создания:
+    ```python
+    from tkinter import *
+
+    root = Tk()
+    root.geometry("300x200")
+
+    Label(root, text="Я первая").pack()
+    Button(root, text="Я кнопка").pack()
+    Entry(root).pack()
+
+    root.mainloop()
+    ```
+
+***!!! В одном контейнере (окне или фрейме) нельзя смешивать pack() и grid()! Это вызовет ошибку.  !!!***
+
+### Параметры pack()
+|Название   |Описание                                                                                                                               |Пример
+|-----------|---------------------------------------------------------------------------------------------------------------------------------------|-----------------------------------------------|
+|expand     |Если установлено значение true, виджет расширяется, чтобы заполнить все пространство, не используемое в родительском виджете   |```l.pack(expand=True)```
+|fill       |Определяет, заполняет ли виджет дополнительное пространство, выделенное ему упаковщиком, или сохраняет свои собственные минимальные размеры: **NONE** - по умолчанию; **X** - заполнение только по горизонтали, **Y** - заполнение только по вертикали; **BOTH** - заполнение и по горизонтали, и по вертикали  |```l.pack(fill=X)```
+|side       |Определяет, с какой стороны родительского виджета он будет упакован: **TOP** (по умолчанию), **BOTTOM**, **LEFT** или **RIGHT**.   |```l.pack(side=BOTTOM)```
+|padx, pady	|Определяет, сколько пикселей нужно отступить от виджета по горизонтали и вертикали за пределами границ виджета |```l.pack(pady=10)```
+
+```python
+# side - сторона приклеивания
+# разместим две кнопки – одну слева, другую справа.
+Button(root, text="Левая", bg="lightblue").pack(side=LEFT)
+Button(root, text="Правая", bg="lightgreen").pack(side=RIGHT)
+# Если мы используем side=LEFT или RIGHT, виджеты встанут в ряд.
+
+# fill - растягивание
+# сделаем, чтобы кнопка занимала всю ширину окна.
+Button(root, text="Широкая кнопка").pack(fill=X)
+
+# expand – занимать ли свободное пространство
+# Если expand=True, то при увеличении окна, виджет будет также будет расширяться. Часто используют вместе с fill.
+
+# Кнопка будет растягиваться во все стороны при изменении окна
+Button(root, text="Растяни меня").pack(expand=True, fill=BOTH)
+
+# padx, pady – отступы
+Label(root, text="С отступами").pack(padx=20, pady=10)
+```
+
+#### Пример
+```python
+# три кнопки – одна вверху (растянута по ширине), одна внизу (прижата к низу), одна по центру.
+
+from tkinter import *
+
+root = Tk()
+root.geometry("300x200")
+
+btn_top = Button(root, text="ВЕРХ", bg="orange")
+btn_top.pack(side=TOP, fill=X)
+
+btn_center = Button(root, text="ЦЕНТР", bg="lightgray")
+btn_center.pack(expand=True)   # занимает всё свободное место по вертикали
+
+btn_bottom = Button(root, text="НИЗ", bg="lightblue")
+btn_bottom.pack(side=BOTTOM, fill=X)
+
+root.mainloop()
+```
+     
