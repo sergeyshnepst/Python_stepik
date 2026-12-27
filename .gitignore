@@ -1,1 +1,6 @@
 for_tests.py
+.obsidian/app.json
+.obsidian/appearance.json
+.gitignore
+.obsidian/core-plugins.json
+.obsidian/workspace.json
