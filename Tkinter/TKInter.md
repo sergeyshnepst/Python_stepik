@@ -1043,7 +1043,7 @@ root.mainloop()
     first_line = text.get("1.0", "1.0 lineend")  # первая строка
     ```
                   
-- **tag_config(tag, **options)** - Настраивает внешний вид тега (цвет, шрифт и т.д.).
+- **tag_config(tag, \*\*options)** - Настраивает внешний вид тега (цвет, шрифт и т.д.).
     ```python
     text.tag_config("highlight", background="yellow", foreground="red")
     ```
@@ -1115,4 +1115,25 @@ root.mainloop()
 |selectforeground   |Цвет текста при выделении                                      |```text = Text(root, selectforeground="red")```
 |spacing1           |Расстояние между строками                                      |```btn = Label(..., width=20)```
 
-                  
+
+## Виджет Scrollbar
+видимый ползунок, с помощью которого можно прокручивать наш текст      
+```python
+from tkinter import *
+
+root = Tk()
+
+text = Text(height=5, wrap="word")
+text.pack(anchor=S, fill=X, side=LEFT) # side=LEFT - обязательно указывать для текста
+
+# Создаём полосу прокрутки
+scroll = Scrollbar(root, command=text.yview)
+scroll.pack(fill=Y, side=LEFT)
+
+# Связываем текстовое поле с полосой прокрутки
+text.config(yscrollcommand=scroll.set)
+
+root.mainloop()
+```
+
+***!!! Важно!  Необходимо указать для виджета Text параметр side=LEFT !!!***
