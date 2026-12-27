@@ -964,3 +964,155 @@ root.mainloop()
 |pady       |Расстояние до границ обводки сверху и снизу       |```l_f = LabelFrame(...,pady=10)```
 relief      |Граница (обводка) метки. GROOVE - тонкая граница; SUNKEN - впалая кнопка; RAISED - выпуклая кнопка; RIDGE - рельефная граница; FLAT - отсутствие границы;  |```l_f = LabelFrame(...,relief=RAISED)```
 |text       |Указывается текст заголовка                       |```l_f = LabelFrame(...,text="Текст")```
+
+
+## Виджет Text
+похож на виджет Entry(), но, в отличии от него, в виджете Text() мы можем вводить много строк.
+
+### Text vs Entry — таблица различий:
+|Особенность        |**Entry**	                        |**Text**                       |
+|-------------------|-----------------------------------|-------------------------------|
+|Количество строк	|Только одна	                    |Много (сколько влезет)
+|Перенос строк	    |Нельзя	                            |Можно (Enter)
+|Форматирование	    |Нет	                            |Есть (шрифты, цвета)
+|Прокрутка	        |Нет	                            |Есть (Scrollbar)
+|Когда использовать	|Логины, пароли, короткие ответы	|Сообщения, документы, заметки
+
+```python
+# Выводит поле, которое мы можем полностью заполнить текстом:
+from tkinter import *
+
+root = Tk()
+root.geometry("250x200")
+
+text = Text(root)
+text.pack(fill=BOTH, expand=TRUE)  # Занимаем всё пространство
+
+root.mainloop()
+```
+
+```python
+# Виджет Text определённого размера
+from tkinter import *
+
+root = Tk()
+root.geometry("250x200")
+
+# width - ширина в символах (средняя ширина символа текущего шрифта)
+# height - высота в строках текста
+text_widget = Text(root, width=40, height=15)
+text_widget.pack()
+
+root.mainloop()
+```
+
+### Перенос текста (**wrap**)
+- none: переносы отсутствуют, но предоставляется возможность горизонтальной прокрутки
+- char: переносы выполняются по символам
+- word: переносы выполняются по словам
+```python
+from tkinter import *
+
+root = Tk()
+
+text1 = Text(height=5, wrap="char") # переносы выполняются по символам
+text1.pack(fill=X)
+
+text2 = Text(height=5, wrap="word") # переносы выполняются по словам
+text2.pack(fill=X)
+
+root.mainloop()
+```
+
+### Методы Text
+- **insert(index, text, tags=None)** - Вставляет текст в указанную позицию.
+    ```python
+    text.insert("1.0", "Привет, мир!")   # в начало
+    text.insert("end", "\nНовая строка") # в конец
+    ```
+
+- **delete(start, end=None)** - Удаляет текст от start до end. Если end не указан – удаляет один символ.
+    ```python
+    text.delete("1.0", "1.5")   # удалить первые 5 символов
+    text.delete("end-2c", "end") # удалить последние 2 символа
+    ```
+                  
+- **get(start, end)** - Возвращает текст из указанного диапазона.
+    ```python
+    all_text = text.get("1.0", "end")  # весь текст
+    first_line = text.get("1.0", "1.0 lineend")  # первая строка
+    ```
+                  
+- **tag_config(tag, **options)** - Настраивает внешний вид тега (цвет, шрифт и т.д.).
+    ```python
+    text.tag_config("highlight", background="yellow", foreground="red")
+    ```
+                  
+- **tag_add(tag, start, end)** - Применяет тег к фрагменту текста.
+    ```python
+    text.tag_add("highlight", "1.2", "1.5")   # подсветить символы 2-5 в первой строке
+    ```
+                  
+- **tag_remove(tag, start, end)** - Убирает тег с фрагмента.
+    ```python
+    text.tag_remove("highlight", "1.0", "end")  # убрать всю подсветку
+    ```
+                  
+- **search(pattern, start, stopindex=None, \*\*kwargs)** - Ищет pattern в тексте, начиная с start. Возвращает индекс первого совпадения или пустую строку.
+    ```python
+    pos = text.search("мир", "1.0", stopindex="end")
+    if pos:
+        print(f"Найдено в {pos}")
+    ```
+                  
+- **see(index)** - Прокручивает текст так, чтобы указанная позиция стала видимой.
+    ```python
+    text.see("end")  # прокрутить вниз
+    text.see("1.0")  # прокрутить вверх
+    ```
+                  
+- **config() / configure()**  - Изменяет свойства виджета (фон, шрифт, отступы и т.д.).
+    ```python
+    text.config(bg="lightyellow", font=("Arial", 14))
+    ```
+                  
+- **state(newstate=None)** - Устанавливает или возвращает состояние ("normal" / "disabled").
+    ```python
+    text.config(state="disabled")   # сделать недоступным для редактирования
+    text.config(state="normal")     # снова разрешить редактирование
+    ```
+                  
+- **index(index)** - Преобразует строковый индекс в числовой кортеж для проверок.
+    ```python
+    print(text.index("end"))  # выведет что-то вроде (5, 12)
+    ```
+                  
+- **dump(start, end)** - Выводит внутреннее содержимое в виде списка (для отладки).
+    ```python
+    data = text.dump("1.0", "end")
+    print(data)  # показывает структуру текста с тегами и метками
+    ```
+
+### Параметры Text
+|Название           |Описание                                                       |Пример                         |
+|-------------------|---------------------------------------------------------------|-------------------------------|
+|bd                 |Ширина границы в пикселях (по умолчанию 2)                     |```text = Text(..., bd=4)```
+|bg                 |Цвет фона метки                                                |```text = Text(..., bg='blue')```
+|cursor             |Курсор при наведении мышки на метку                            |```text = Text(..., cursor='hand2')```
+|exportselection    |Автоматическое занесение выделенного текста в буфер обмена     |```text = Text(..., exportselection=True)```
+|font               |Шрифт и размер текста на кнопке                                |```text = Text(..., font=("Arial", 20, "italic"))```
+|fg                 |Цвет текста в виджете                                          |```text = Text(..., fg='purple')```
+|height             |Высота виджета в строках текста                                |```text = Text(..., height=5)```
+|highlightthickness |Толщина прямоугольника вокруг виджета                          |```text = Text(..., highlightthickness=10)```
+|insertbackground   |Цвет курсора                                                   |```text = Text(root, insertbackground="red")```
+|insertborderwidth  |Ширина границы курсора                                         |```text = Text(root, insertborderwidth=2)```
+|insertofftime      |Время, в миллисекундах, когда курсор вставки выключен          |```text = Text(root, insertofftime=300)```
+|insertontime       |Время, в миллисекундах, когда курсор вставки включен           |```text = Text(root, insertontime=600)```
+|padx               |Дополнительные отступы слева и справа от текста                |```text = Text(..., padx=10)```
+|pady               |Дополнительные отступы над и под текстом                       |```text = Text(..., pady=10)```
+|relief             |Граница (обводка) метки                                        |```text = Text(..., relief=RIDGE)```
+|selectbackground   |Цвет фона выделенного текста                                   |```text = Text(root, selectbackground="red")```
+|selectforeground   |Цвет текста при выделении                                      |```text = Text(root, selectforeground="red")```
+|spacing1           |Расстояние между строками                                      |```btn = Label(..., width=20)```
+
+                  
