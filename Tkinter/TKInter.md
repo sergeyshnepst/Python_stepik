@@ -1123,12 +1123,13 @@ from tkinter import *
 
 root = Tk()
 
-text = Text(height=5, wrap="word")
-text.pack(anchor=S, fill=X, side=LEFT) # side=LEFT - обязательно указывать для текста
-
-# Создаём полосу прокрутки
+# Сначала создаём полосу прокрутки
 scroll = Scrollbar(root, command=text.yview)
 scroll.pack(fill=Y, side=LEFT)
+
+# Затем создаем текст
+text = Text(height=5, wrap="word")
+text.pack(anchor=S, fill=X, side=LEFT) # side=LEFT - обязательно указывать для текста
 
 # Связываем текстовое поле с полосой прокрутки
 text.config(yscrollcommand=scroll.set)
