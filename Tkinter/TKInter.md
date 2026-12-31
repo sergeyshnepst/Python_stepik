@@ -1138,3 +1138,153 @@ root.mainloop()
 ```
 
 ***!!! Важно!  Необходимо указать для виджета Text параметр side=LEFT !!!***
+
+## Виджет Menu
+```python
+from tkinter import *
+
+# Создаём главное окно
+root = Tk()
+root.title("Моя первая программа с меню")
+root.geometry("500x400")
+
+# Создаём главное меню (прикрепляем к окну)
+main_menu = Menu(root, tearoff=0)
+root.config(menu=main_menu)
+
+# Создаём элементы главного меню
+main_menu.add_cascade(label="File")
+main_menu.add_cascade(label="Options")
+main_menu.add_cascade(label="Help")
+
+# Запускаем программу
+root.mainloop()
+```
+
+**Добавляем первый пункт "Файл", который будет выводить свои элементы меню**
+```python
+# Главное меню
+main_menu = Menu(root)
+root.config(menu=main_menu)
+
+# Пункт "Файл" с выпадающим списком
+file_menu = Menu(main_menu, tearoff=0)  # tearoff=0 убирает пунктирную линию
+file_menu.add_command(label="Новый",)
+file_menu.add_command(label="Сохранить")
+file_menu.add_separator()  # Разделительная линия
+file_menu.add_command(label="Выход", command=root.destroy)
+
+# Добавляем пункт "Файл" в главное меню
+main_menu.add_cascade(label="Файл", menu=file_menu)
+
+root.mainloop()
+```
+
+- **add_cascade()** — добавляет выпадающий список
+- **add_command()** — добавляет команду в список
+- **add_separator()** — добавляет разделительную линию
+- **command=** — указывает, какая функция выполнится при нажатии
+- **tearoff=0** — убирает возможность "отрывать" меню
+
+✅ Что делать правильно:
+- Всегда **tearoff=0** — убирает странную пунктирную линию
+- Группируй команды — похожие команды в одном меню
+- Используй разделители — визуально разделяй группы команд
+
+❌ Чего избегать:
+- Слишком много пунктов — максимум 7-8 в одном меню
+- Непонятные названия переменных — называй их понятно
+- Забыть **root.config(menu=...)** — без этого меню не появится
+
+```python
+# Горячие клавиши
+file_menu.add_command(label="Выход", command=root.destroy, accelerator="Ctrl+Q")
+
+# Неактивные пункты
+file_menu.add_command(label="Сохранить", state="disabled")
+
+# Флажки (галочки)
+view_menu.add_checkbutton(label="Показывать панель инструментов")
+```
+
+### Методы Menu
+- **add_command(лабел, команда, ...)** - Добавляет обычный пункт меню.
+    ```python
+    file_menu.add_command(label="Открыть", command=open_file)
+    file_menu.add_command(label="Сохранить", command=save_file)
+    ```
+                  
+- **add_cascade(лабел, меню)** - Добавляет подменю (вложенное меню).
+    ```python
+    submenu = Menu(file_menu, tearoff=0)
+    submenu.add_command(label="PDF")
+    submenu.add_command(label="DOCX")
+    file_menu.add_cascade(label="Экспорт", menu=submenu)
+    ```
+                  
+- **add_checkbutton(лабел, переменная)** - Добавляет пункт с галочкой (флажок).
+    ```python
+    show_var = IntVar()
+    view_menu.add_checkbutton(label="Показывать панель", variable=show_var)
+    ```
+                  
+- **add_radiobutton(лабел, переменная, значение)** - Добавляет переключатель (радиокнопку).
+    ```python
+    size_var = StringVar()
+    view_menu.add_radiobutton(label="Мелкий", variable=size_var, value="small")
+    view_menu.add_radiobutton(label="Крупный", variable=size_var, value="large")
+    ```
+                  
+- **add_separator()** - Добавляет разделительную линию.
+    ```python
+    file_menu.add_separator()
+    file_menu.add_command(label="Выход", command=root.quit)
+    ```
+                  
+- **delete(индекс)** - Удаляет пункт меню по индексу (начиная с 0).
+    ```python
+    file_menu.delete(0)          # удалить первый пункт
+    file_menu.delete(0, 2)       # удалить первые три пункта
+    ```
+                  
+- **entryconfig(индекс, параметры)** - Изменяет параметры существующего пункта (текст, команду и т.д.).
+    ```python
+    file_menu.entryconfig(0, label="Новое имя", command=new_func)
+    ```
+                  
+- **index(индекс)** - Возвращает числовой индекс пункта (по строковому идентификатору).
+    ```python
+    idx = file_menu.index("end")   # номер последнего пункта
+    ```
+                  
+- **invoke(индекс)** - Программно «нажимает» пункт меню (выполняет его команду).
+    ```python
+    file_menu.invoke(0)   # выполнить первый пункт
+    ```
+                  
+- **post(x, y)** и **unpost()** - Принудительно показывает/скрывает меню в указанных координатах (для контекстных меню).
+    ```python
+    def show_context(event):
+        context_menu.post(event.x_root, event.y_root)
+
+    def hide_context():
+        context_menu.unpost()
+    ```
+                  
+- **config() / configure()** - Изменяет общие свойства меню (например, фон, шрифт).
+    ```python
+    file_menu.config(bg="lightgray", font=("Arial", 10))
+    ```
+
+### Параметры Menu
+|Параметр	    |Описание	                                                                    |Пример
+|---------------|-------------------------------------------------------------------------------|-----------------
+|label	        |Текст пункта	                                                                |label="Сохранить"
+|command	    |Функция, выполняемая при выборе	                                            |command=save_file
+|variable	    |Переменная для checkbutton/radiobutton	                                        |variable=var
+|value          |Значение для radiobutton	                                                    |value="large"
+|accelerator    |Комбинация клавиш (показывается справа)	                                    |accelerator="Ctrl+S"
+|underline	    |Индекс символа для горячей клавиши (подчёркивание)	                            |underline=0
+|image	        |Изображение вместо текста	                                                    |image=img
+|compound	    |Расположение текста и картинки ("left", "right", "top", "bottom", "center")	|compound="left"
+|state	        |Состояние ("normal" / "disabled")	                                            |state="disabled"
